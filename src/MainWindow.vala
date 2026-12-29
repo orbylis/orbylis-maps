@@ -70,7 +70,7 @@ public class Maps.MainWindow : Adw.ApplicationWindow {
         var search_listview = new Gtk.ListView (selection_model, list_factory) {
             single_click_activate = true
         };
-        search_listview.add_css_class (Granite.STYLE_CLASS_RICH_LIST);
+        search_listview.add_css_class ("rich-list");
 
         var search_res_list_scrolled = new Gtk.ScrolledWindow () {
             child = search_listview,
@@ -104,7 +104,7 @@ public class Maps.MainWindow : Adw.ApplicationWindow {
         var explore_source_label = new Gtk.Label (_("Explore")) {
             mnemonic_widget = explore_source_button
         };
-        explore_source_label.add_css_class (Granite.STYLE_CLASS_SMALL_LABEL);
+        explore_source_label.add_css_class ("small-label");
 
         var explore_source_box = new Gtk.Box (VERTICAL, 0);
         explore_source_box.append (explore_source_button);
@@ -122,7 +122,7 @@ public class Maps.MainWindow : Adw.ApplicationWindow {
         var transit_source_label = new Gtk.Label (_("Transit")) {
             mnemonic_widget = transit_source_button
         };
-        transit_source_label.add_css_class (Granite.STYLE_CLASS_SMALL_LABEL);
+        transit_source_label.add_css_class ("small-label");
 
         var transit_source_box = new Gtk.Box (VERTICAL, 0);
         transit_source_box.append (transit_source_button);

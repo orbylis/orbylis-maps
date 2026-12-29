@@ -50,8 +50,8 @@ public class Maps.SearchResultItem : Granite.Bin {
         info_label = new Gtk.Label (null) {
             halign = START
         };
-        info_label.add_css_class (Granite.STYLE_CLASS_SMALL_LABEL);
-        info_label.add_css_class (Granite.STYLE_CLASS_DIM_LABEL);
+        info_label.add_css_class ("small-label");
+        info_label.add_css_class ("dim-label");
 
         var label_box = new Gtk.Box (VERTICAL, 0);
         label_box.append (name_label);
