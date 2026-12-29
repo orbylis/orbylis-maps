@@ -15,20 +15,24 @@ public class Maps.SearchResultItem : Granite.Bin {
         set {
             _place = value;
 
-            var street = place.street ?? unknown_text;
-            var postal_code = place.postal_code ?? unknown_text;
-            var town = place.town ?? unknown_text;
+            // Only the parts the result has: a city or a country has no street or postal code
+            string[] parts = {};
+            string?[] candidates = { place.street, place.postal_code, place.town, place.state, place.country };
+            foreach (unowned var part in candidates) {
+                if (part != null && part != "" && part != place.name && !(part in parts)) {
+                    parts += part;
+                }
+            }
 
             image.icon_name = place.icon.to_string () + "-symbolic";
             name_label.label = place.name;
-            info_label.label = "%s, %s, %s".printf (street, postal_code, town);
+            info_label.label = string.joinv (", ", parts);
+            info_label.visible = parts.length > 0;
 
             // Not add because this widget gets recycled
             css_classes = {placetype_to_cssclass (place.place_type)};
         }
     }
-
-    private string unknown_text = _("Unknown");
 
     private Gtk.Image image;
     private Gtk.Label name_label;
@@ -50,8 +54,8 @@ public class Maps.SearchResultItem : Granite.Bin {
         info_label = new Gtk.Label (null) {
             halign = START
         };
-        info_label.add_css_class (Granite.STYLE_CLASS_SMALL_LABEL);
-        info_label.add_css_class (Granite.STYLE_CLASS_DIM_LABEL);
+        info_label.add_css_class ("small-label");
+        info_label.add_css_class ("dim-label");
 
         var label_box = new Gtk.Box (VERTICAL, 0);
         label_box.append (name_label);

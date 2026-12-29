@@ -15,7 +15,7 @@ dependencies = [
     # Version limitation for GLib.ApplicationFlags.DEFAULT_FLAGS
     dependency('glib-2.0', version: '>= 2.74'),
     # Version limitation for Granite.Bin
-    dependency('granite-7', version: '>= 7.6.0'),
+    dependency('granite-9', version: '>=9.0.0'),
     dependency('gtk4'),
     dependency('libadwaita-1'),
     dependency('libgeoclue-2.0'),
